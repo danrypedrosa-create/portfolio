@@ -26,14 +26,14 @@
               </div>
             </div>
           </div>
-          <span class="inline-flex items-center rounded-full bg-cyan-400/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-cyan-300">{{ cert.certificates[0].tags[0] }}</span>
+          <span class="inline-flex items-center rounded-full bg-cyan-400/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-cyan-300">{{ cert.certificates[0]?.tags[0] ?? 'Credential' }}</span>
         </div>
         <p class="text-slate-300 leading-relaxed mb-4">
           {{ cert.description }}
         </p>
         <div class="flex flex-wrap gap-2">
           <span
-            v-for="tag in cert.certificates.flatMap(c => c.tags)"
+            v-for="tag in [...new Set(cert.certificates.flatMap(c => c.tags))]"
             :key="tag"
             class="inline-flex items-center rounded-full bg-slate-800/50 px-3 py-1 text-xs text-slate-300"
           >
@@ -68,6 +68,7 @@
           <div v-if="selectedProvider" class="space-y-6">
             <!-- Image Preview -->
             <div v-if="selectedImage" class="flex justify-center">
+              <button type="button" class="absolute left-4 top-4 text-slate-300" @click="selectedImage = null">← Back</button>
               <img :src="selectedImage" alt="Certificate" class="max-w-full max-h-[60vh] rounded-lg shadow-lg" />
             </div>
             <div v-else>
@@ -247,9 +248,9 @@ const closeModal = () => {
 
 const handleCertificateClick = (certificate: Certificate) => {
   if (certificate.type === 'link') {
-    window.open(certificate.url, '_blank')
+    window.open(certificate.url, '_blank', 'noopener,noreferrer')
   } else if (certificate.type === 'pdf') {
-    window.open(certificate.url, '_blank')
+    window.open(certificate.url, '_blank', 'noopener,noreferrer')
   } else if (certificate.type === 'image') {
     selectedImage.value = certificate.url
   }

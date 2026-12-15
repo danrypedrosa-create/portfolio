@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-[#0b0f19] text-slate-100">
+  <div class="site-shell min-h-screen text-slate-100">
     <Header />
 
-    <main class="relative mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-12">
+    <main class="site-main relative mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12">
       <transition name="fade" mode="out-in">
         <router-view />
       </transition>

@@ -1,271 +1,47 @@
 <template>
   <div class="section">
-    <!-- Header Section -->
-    <section class="text-center space-y-4">
-      <h1 class="heading-2">Certifications</h1>
-      <p class="mx-auto max-w-2xl text-lg text-slate-400">
-        Professional credentials and training that validate my expertise in cybersecurity, networking, and information security management.
-      </p>
+    <section class="page-intro"><p class="mono eyebrow">/home/danry/credentials</p><h1 class="heading-2">Credential archive<span class="accent">.</span></h1><p class="body-text">Professional credentials, internship completions, training courses and community education. Issuer verification links are provided where supplied.</p></section>
+    <section class="credential-controls" aria-label="Filter credentials"><label class="search-box"><span aria-hidden="true">⌕</span><input v-model="query" placeholder="Search credentials or issuers" aria-label="Search credentials"/></label><div class="filter-list"><button v-for="filter in filters" :key="filter" type="button" :aria-pressed="selected===filter" :class="{selected:selected===filter}" @click="selected=filter">{{filter}}</button></div></section>
+    <p class="mono result-count">{{filtered.length}} / {{items.length}} RECORDS</p>
+    <section class="credential-grid" aria-label="Credential results">
+      <article v-for="item in filtered" :key="item.title" class="tech-card credential-card">
+        <div class="card-code mono"><span>{{item.category}}</span><span>{{item.date}}</span></div>
+        <a v-if="item.image && !missing.has(item.image)" :href="item.image" target="_blank" rel="noopener noreferrer" class="credential-image"><img :src="item.image" :alt="item.title+' certificate'" loading="lazy" @error="missing.add(item.image)"/></a>
+        <div v-else class="credential-emblem" aria-hidden="true"><span class="emblem-symbol">[ {{item.mark}} ]</span><span>{{item.issuer}}</span></div>
+        <p class="mono eyebrow">{{item.issuer}}</p><h2>{{item.title}}</h2><p>{{item.detail}}</p>
+        <div class="credential-links"><a v-if="item.verify" :href="item.verify" target="_blank" rel="noopener noreferrer" class="text-link">Issuer verification ↗</a><a v-if="item.image && !missing.has(item.image)" :href="item.image" target="_blank" rel="noopener noreferrer" class="text-link">View certificate ↗</a><span v-else class="mono evidence-note">Certificate image not hosted</span></div>
+      </article>
     </section>
-
-    <!-- Certification Grid -->
-    <section class="grid gap-8 md:grid-cols-2">
-      <div
-        v-for="cert in certifications"
-        :key="cert.provider"
-        class="glow-border card-glass cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20"
-        @click="openModal(cert)"
-      >
-        <div class="flex items-start justify-between gap-4 mb-6">
-          <div class="space-y-2">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-cyan-400/10 text-cyan-400 text-lg font-bold">{{ cert.provider.charAt(0) }}</span>
-              <div>
-                <h3 class="text-xl font-semibold text-white">{{ cert.provider }}</h3>
-                <p class="text-sm text-slate-400">{{ cert.certificates.length }} Certificate{{ cert.certificates.length > 1 ? 's' : '' }}</p>
-              </div>
-            </div>
-          </div>
-          <span class="inline-flex items-center rounded-full bg-cyan-400/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-cyan-300">{{ cert.certificates[0].tags[0] }}</span>
-        </div>
-        <p class="text-slate-300 leading-relaxed mb-4">
-          {{ cert.description }}
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <span
-            v-for="tag in cert.certificates.flatMap(c => c.tags)"
-            :key="tag"
-            class="inline-flex items-center rounded-full bg-slate-800/50 px-3 py-1 text-xs text-slate-300"
-          >
-            {{ tag }}
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Modal -->
-    <Transition name="modal" appear>
-      <div
-        v-if="isModalOpen"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
-        @click="closeModal"
-      >
-        <div
-          class="relative max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto bg-slate-900/95 border border-slate-800/70 rounded-3xl p-8 shadow-2xl"
-          @click.stop
-        >
-          <!-- Close Button -->
-          <button
-            class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
-            @click="closeModal"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
-
-          <!-- Modal Content -->
-          <div v-if="selectedProvider" class="space-y-6">
-            <!-- Image Preview -->
-            <div v-if="selectedImage" class="flex justify-center">
-              <img :src="selectedImage" alt="Certificate" class="max-w-full max-h-[60vh] rounded-lg shadow-lg" />
-            </div>
-            <div v-else>
-              <div class="text-center space-y-4">
-                <h2 class="text-3xl font-semibold text-white">{{ selectedProvider.provider }}</h2>
-                <p class="text-slate-300 leading-relaxed">{{ selectedProvider.description }}</p>
-              </div>
-
-              <!-- Certificates Grid -->
-              <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <div
-                  v-for="certificate in selectedProvider.certificates"
-                  :key="certificate.name"
-                  class="card-glass cursor-pointer transition-all duration-300 hover:scale-105 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20"
-                  @click="handleCertificateClick(certificate)"
-                >
-                  <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                      <h3 class="text-lg font-semibold text-white">{{ certificate.name }}</h3>
-                      <span class="text-xs uppercase tracking-[0.25em] text-cyan-400">{{ certificate.type }}</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        v-for="tag in certificate.tags"
-                        :key="tag"
-                        class="inline-flex items-center rounded-full bg-slate-800/50 px-2 py-1 text-xs text-slate-300"
-                      >
-                        {{ tag }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Transition>
+    <p v-if="!filtered.length" class="body-text">No matching credentials. Try a different search.</p>
   </div>
 </template>
-
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-
-interface Certificate {
-  name: string
-  type: 'pdf' | 'image' | 'link'
-  url: string
-  tags: string[]
-}
-
-interface CertificationProvider {
-  provider: string
-  description: string
-  certificates: Certificate[]
-}
-
-const certifications = ref<CertificationProvider[]>([
-  {
-    provider: 'Cisco Networking Academy',
-    description: 'Completed comprehensive training in networking fundamentals, cybersecurity principles, and ethical hacking methodologies through Cisco\'s renowned certification program.',
-    certificates: [
-      {
-        name: 'CCNA: Switching, Routing, and Wireless Essentials',
-        type: 'image',
-        url: '/certificates/CCNA-_Switching-_Routing-_and_Wireless_Essentials_certificate_danrypedrosa-gmail-com_a2eb6d16-7eeb-4cb8-8a16-bb11c8638ec4_page-0001.jpg',
-        tags: ['Networking', 'Security', 'Cisco', 'CCNA']
-      },
-      {
-        name: 'Getting Started with Cisco Packet Tracer',
-        type: 'image',
-        url: '/certificates/Getting_Started_with_Cisco_Packet_Tracer_certificate_danrypedrosa-gmail-com_8e6b69b2-59aa-4fcc-96d9-ad8497c5d125_page-0001.jpg',
-        tags: ['Networking', 'Tools', 'Cisco']
-      },
-      {
-        name: 'Introduction to Cybersecurity',
-        type: 'image',
-        url: '/certificates/Introduction_to_Cybersecurity_certificate_danrypedrosa-gmail-com_bf82ad02-039c-405c-8143-2152e72f67de_page-0001.jpg',
-        tags: ['Security', 'Cybersecurity', 'Cisco']
-      },
-      {
-        name: 'Introduction to Data Science',
-        type: 'image',
-        url: '/certificates/Introduction_to_Data_Science_certificate_danrypedrosa-gmail-com_b3b2bd24-5325-4999-9335-332747ba6f17_page-0001.jpg',
-        tags: ['Data Science', 'Analytics', 'Cisco']
-      },
-      {
-        name: 'Networking Basics',
-        type: 'image',
-        url: '/certificates/Networking_Basics_certificate_danrypedrosa-gmail-com_ebb8c804-4e56-474b-9286-987a20c04d12_page-0001.jpg',
-        tags: ['Networking', 'Basics', 'Cisco']
-      },
-      {
-        name: 'Networking Devices and Initial Configuration',
-        type: 'image',
-        url: '/certificates/Networking_Devices_and_Initial_Configuration_certificate_danrypedrosa-gmail-com_462df49e-31f8-4953-935e-e8a2eafa4bb6_page-0001.jpg',
-        tags: ['Networking', 'Configuration', 'Cisco']
-      }
-    ]
-  },
-  {
-    provider: 'SkillFront',
-    description: 'Certified in international standards for information security management systems, including risk assessment, control implementation, and compliance frameworks.',
-    certificates: [
-      {
-        name: 'ISO/IEC 27001:2022 Associate',
-        type: 'image',
-        url: '/certificates/SkillFront-ISO27001-2022-Associate.jpeg',
-        tags: ['Risk Management', 'Compliance', 'Standards']
-      }
-    ]
-  },
-  {
-    provider: 'PICSPro',
-    description: 'Active member of a professional information security and cybersecurity community, engaging in knowledge sharing, networking, and continuous professional development with industry experts.',
-    certificates: [
-      {
-        name: 'PICSPro Member Certificate',
-        type: 'image',
-        url: '/certificates/PICSPro-Member-Certificate.jpeg',
-        tags: ['Membership', 'Professional Development', 'Knowledge Sharing']
-      },
-      {
-        name: 'Kuentuhang Cybersecurity: Your First Steps',
-        type: 'image',
-        url: '/certificates/PICSPro-Kuentuhang-Cybersecurity-Basics.jpeg',
-        tags: ['Cybersecurity', 'Fundamentals', 'Training']
-      },
-      {
-        name: 'Kuentuhang Cybersecurity: AI-Ready Data Management',
-        type: 'image',
-        url: '/certificates/PICSPro-Kuentuhang-AI-Data-Management.jpeg',
-        tags: ['Data Management', 'AI Security', 'Training']
-      },
-      {
-        name: 'Kuentuhang Cybersecurity: Building True Cyber Resilience',
-        type: 'image',
-        url: '/certificates/PICSPro-Kuentuhang-Cyber-Resilience.jpeg',
-        tags: ['Cyber Resilience', 'Security Strategy', 'Training']
-      }
-    ]
-  },
-  {
-    provider: 'Others',
-    description: 'Additional professional certifications and training from various institutions and organizations.',
-    certificates: [
-      {
-        name: 'State Sync: React (GDG)',
-        type: 'image',
-        url: '/certificates/GDG-State-Sync-React.jpeg',
-        tags: ['React', 'Frontend', 'Google Developers']
-      },
-      {
-        name: 'Cybersecurity for National Security (La Salle)',
-        type: 'image',
-        url: '/certificates/Lasalle-Cybersecurity-National-Security.jpeg',
-        tags: ['Cybersecurity', 'National Security', 'Seminar']
-      }
-    ]
-  }
-])
-
-const isModalOpen = ref(false)
-const selectedProvider = ref<CertificationProvider | null>(null)
-const selectedImage = ref<string | null>(null)
-
-const openModal = (provider: CertificationProvider) => {
-  selectedProvider.value = provider
-  isModalOpen.value = true
-}
-
-const closeModal = () => {
-  isModalOpen.value = false
-  selectedProvider.value = null
-  selectedImage.value = null
-}
-
-const handleCertificateClick = (certificate: Certificate) => {
-  if (certificate.type === 'link') {
-    window.open(certificate.url, '_blank')
-  } else if (certificate.type === 'pdf') {
-    window.open(certificate.url, '_blank')
-  } else if (certificate.type === 'image') {
-    selectedImage.value = certificate.url
-  }
-}
-
-const handleKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape' && isModalOpen.value) {
-    closeModal()
-  }
-}
-
-onMounted(() => {
-  document.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  document.removeEventListener('keydown', handleKeydown)
-})
+import {computed,ref,reactive} from 'vue'
+type Credential={title:string;issuer:string;category:string;date:string;detail:string;mark:string;image?:string;verify?:string}
+const path='/certificates/'
+const items:Credential[]=[
+{title:'PICSPro Certified Cyber Security Professional',issuer:'PICSPro',category:'Professional',date:'23 NOV 2026',detail:'Certified Cyber Security Professional Program (CCSPP), Batch 5. Certificate of completion recognizing the holder as a PICSPro Certified Cyber Security Professional.',mark:'CCSPP',image:path+'picspro-ccspp.webp'},
+{title:'Google Cybersecurity Professional Certificate',issuer:'Google · Coursera',category:'Professional',date:'02 NOV 2026',detail:'Nine-course professional certificate covering Linux, SQL, Python, SIEM, IDS, security risk, detection and response.',mark:'GOOGLE',image:path+'google-cybersecurity.jpg',verify:'https://coursera.org/verify/professional-cert/Q8W7VIEUQR2X'},
+{title:'SOC Analyst Internship',issuer:'TechBiz Security Academy',category:'Internship',date:'26 NOV 2026',detail:'Security Operations Center (SOC) — Blue Team. Completed practical labs, assessments and projects with distinction.',mark:'SOC',image:path+'techbiz-soc.jpg',verify:'https://academy.techbiz-sec.com/verify/CERT-2026-00527'},
+{title:'Certified Ethical Hacking (CEH) — Penetration Testing Internship',issuer:'TechBiz Security Academy',category:'Internship',date:'26 NOV 2026',detail:'Completed the TechBiz internship with distinction. This is an internship completion, not an EC-Council CEH credential.',mark:'APPSEC',image:path+'techbiz-ethical-hacking.jpg',verify:'https://academy.techbiz-sec.com/verify/CERT-2026-00623'},
+{title:'SOC Analyst Operations',issuer:'Parry Security',category:'Training',date:'2026',detail:'One-week program: full marks on all eight quizzes, 8/8 lab flags and 100% final exam. Covers triage, log analysis, response, escalation, SOAR and threat hunting.',mark:'100%',image:path+'parry-soc.jpg'},
+{title:'ISO/IEC 27001:2022 Information Security Associate™',issuer:'SkillFront',category:'Professional',date:'13 NOV 2025',detail:'Information security management standards and knowledge assessment.',mark:'ISO',image:path+'SkillFront-ISO27001-2022-Associate.jpeg'},
+{title:'Ethical Hacker',issuer:'Cisco Networking Academy',category:'Training',date:'27 SEP 2026',detail:'Cisco Networking Academy course completion.',mark:'NETACAD',image:path+'cisco-ethical-hacker.jpg'},
+{title:'500-hour On-the-Job Training Program',issuer:'LMI Corporation',category:'Internship',date:'10 APR 2026',detail:'Completed 500 hours of training from January 28 to April 10, 2026.',mark:'500H',image:path+'lmi-training.jpg'},
+{title:'CCNA: Switching, Routing, and Wireless Essentials',issuer:'Cisco Networking Academy · University of St. La Salle',category:'Training',date:'15 JUN 2025',detail:'Networking Academy course completion; not the CCNA certification exam.',mark:'NETACAD',image:path+'CCNA-_Switching-_Routing-_and_Wireless_Essentials_certificate_danrypedrosa-gmail-com_a2eb6d16-7eeb-4cb8-8a16-bb11c8638ec4_page-0001.jpg'},
+{title:'Getting Started with Cisco Packet Tracer',issuer:'Cisco Networking Academy',category:'Training',date:'05 FEB 2026',detail:'Network simulation course completion.',mark:'NETACAD',image:path+'Getting_Started_with_Cisco_Packet_Tracer_certificate_danrypedrosa-gmail-com_8e6b69b2-59aa-4fcc-96d9-ad8497c5d125_page-0001.jpg'},
+{title:'Introduction to Cybersecurity',issuer:'Cisco Networking Academy',category:'Training',date:'24 AUG 2025',detail:'Cybersecurity fundamentals course completion.',mark:'NETACAD',image:path+'Introduction_to_Cybersecurity_certificate_danrypedrosa-gmail-com_bf82ad02-039c-405c-8143-2152e72f67de_page-0001.jpg'},
+{title:'Introduction to Data Science',issuer:'Cisco Networking Academy',category:'Training',date:'03 FEB 2026',detail:'Data science fundamentals course completion.',mark:'NETACAD',image:path+'Introduction_to_Data_Science_certificate_danrypedrosa-gmail-com_b3b2bd24-5325-4999-9335-332747ba6f17_page-0001.jpg'},
+{title:'Networking Basics',issuer:'Cisco Networking Academy',category:'Training',date:'23 FEB 2026',detail:'Networking fundamentals course completion.',mark:'NETACAD',image:path+'Networking_Basics_certificate_danrypedrosa-gmail-com_ebb8c804-4e56-474b-9286-987a20c04d12_page-0001.jpg'},
+{title:'Networking Devices and Initial Configuration',issuer:'Cisco Networking Academy',category:'Training',date:'19 MAR 2026',detail:'Network device configuration course completion.',mark:'NETACAD',image:path+'Networking_Devices_and_Initial_Configuration_certificate_danrypedrosa-gmail-com_462df49e-31f8-4953-935e-e8a2eafa4bb6_page-0001.jpg'},
+{title:'PICSPro Member Certificate',issuer:'PICSPro',category:'Community',date:'',detail:'Professional community membership.',mark:'PICS',image:path+'PICSPro-Member-Certificate.jpeg'},
+{title:'Kuentuhang Cybersecurity: Your First Steps',issuer:'PICSPro',category:'Community',date:'',detail:'Cybersecurity fundamentals seminar.',mark:'PICS',image:path+'PICSPro-Kuentuhang-Cybersecurity-Basics.jpeg'},
+{title:'Kuentuhang Cybersecurity: AI-Ready Data Management',issuer:'PICSPro',category:'Community',date:'',detail:'Data management and security seminar.',mark:'PICS',image:path+'PICSPro-Kuentuhang-AI-Data-Management.jpeg'},
+{title:'Kuentuhang Cybersecurity: Building True Cyber Resilience',issuer:'PICSPro',category:'Community',date:'',detail:'Cyber resilience seminar.',mark:'PICS',image:path+'PICSPro-Kuentuhang-Cyber-Resilience.jpeg'},
+{title:'State Sync: React',issuer:'GDG',category:'Community',date:'',detail:'Frontend development community education.',mark:'GDG',image:path+'GDG-State-Sync-React.jpeg'},
+{title:'Cybersecurity for National Security',issuer:'La Salle',category:'Community',date:'',detail:'Cybersecurity seminar.',mark:'USLS',image:path+'Lasalle-Cybersecurity-National-Security.jpeg'}
+]
+const filters=['All','Professional','Internship','Training','Community']
+const selected=ref('All'),query=ref(''),missing=reactive(new Set<string>())
+const filtered=computed(()=>items.filter(i=>(selected.value==='All'||i.category===selected.value)&&[i.title,i.issuer,i.detail].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())))
 </script>

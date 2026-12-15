@@ -4,8 +4,23 @@
     <section class="text-center space-y-4">
       <h1 class="heading-2">Certifications</h1>
       <p class="mx-auto max-w-2xl text-lg text-slate-400">
-        Professional credentials and training that validate my expertise in cybersecurity, networking, and information security management.
+        Professional credentials, course completions and continuing education in cybersecurity, networking and information security management.
       </p>
+    </section>
+
+    <section aria-labelledby="featured-credentials" class="space-y-5">
+      <div><p class="label">Career milestones</p><h2 id="featured-credentials" class="heading-3 mt-2">Featured credentials &amp; training</h2></div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article v-for="item in featured" :key="item.title" class="card-glass space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-300">{{ item.type }}</p>
+          <h3 class="text-xl font-semibold text-white">{{ item.title }}</h3>
+          <p class="text-sm text-slate-400">{{ item.issuer }}</p>
+          <p class="leading-relaxed text-slate-300">{{ item.description }}</p>
+          <p class="text-xs text-slate-400">Certificate image not yet published here.</p>
+        </article>
+      </div>
+      <h2 class="heading-3 pt-4">Certificate gallery</h2>
+      <p class="text-sm text-slate-400">Browse existing certificate images by issuer. Course and seminar completions are not presented as independent professional licenses.</p>
     </section>
 
     <!-- Certification Grid -->
@@ -14,6 +29,10 @@
         v-for="cert in certifications"
         :key="cert.provider"
         class="glow-border card-glass cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20"
+        role="button"
+        tabindex="0"
+        @keydown.enter="openModal(cert)"
+        @keydown.space.prevent="openModal(cert)"
         @click="openModal(cert)"
       >
         <div class="flex items-start justify-between gap-4 mb-6">
@@ -33,7 +52,7 @@
         </p>
         <div class="flex flex-wrap gap-2">
           <span
-            v-for="tag in cert.certificates.flatMap(c => c.tags)"
+            v-for="tag in [...new Set(cert.certificates.flatMap(c => c.tags))]"
             :key="tag"
             class="inline-flex items-center rounded-full bg-slate-800/50 px-3 py-1 text-xs text-slate-300"
           >
@@ -58,6 +77,7 @@
           <button
             class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
             @click="closeModal"
+            aria-label="Close certificate viewer"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -67,9 +87,9 @@
           <!-- Modal Content -->
           <div v-if="selectedProvider" class="space-y-6">
             <!-- Image Preview -->
-            <div v-if="selectedImage" class="flex justify-center">
+            <div v-if="selectedImage" class="space-y-4"><button type="button" class="btn-secondary" @click="selectedImage = null">Back to certificates</button><div class="flex justify-center">
               <img :src="selectedImage" alt="Certificate" class="max-w-full max-h-[60vh] rounded-lg shadow-lg" />
-            </div>
+            </div></div>
             <div v-else>
               <div class="text-center space-y-4">
                 <h2 class="text-3xl font-semibold text-white">{{ selectedProvider.provider }}</h2>
@@ -82,6 +102,10 @@
                   v-for="certificate in selectedProvider.certificates"
                   :key="certificate.name"
                   class="card-glass cursor-pointer transition-all duration-300 hover:scale-105 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20"
+                  role="button"
+                  tabindex="0"
+                  @keydown.enter="handleCertificateClick(certificate)"
+                  @keydown.space.prevent="handleCertificateClick(certificate)"
                   @click="handleCertificateClick(certificate)"
                 >
                   <div class="space-y-4">
@@ -125,10 +149,16 @@ interface CertificationProvider {
   certificates: Certificate[]
 }
 
+const featured = [
+  { type: 'Professional program completion', title: 'PICSPro Certified Cyber Security Professional', issuer: 'PICSPro · CCSPP Batch 5 · November 23, 2026', description: 'Completed the Certified Cyber Security Professional Program and received the program completion credential.' },
+  { type: 'Cybersecurity credential', title: 'Google Cybersecurity', issuer: 'Google', description: 'Cybersecurity foundations covering security operations, incident response and analytical workflows.' },
+  { type: 'Practical training', title: 'Ethical Hacking Internship', issuer: 'TechBiz', description: 'Hands-on training in OWASP Top 10, DVWA, reconnaissance and authorized security testing.' }
+]
+
 const certifications = ref<CertificationProvider[]>([
   {
     provider: 'Cisco Networking Academy',
-    description: 'Completed comprehensive training in networking fundamentals, cybersecurity principles, and ethical hacking methodologies through Cisco\'s renowned certification program.',
+    description: 'Completed comprehensive training in networking fundamentals, cybersecurity principles, and ethical hacking methodologies through Cisco Networking Academy courses.',
     certificates: [
       {
         name: 'CCNA: Switching, Routing, and Wireless Essentials',
@@ -182,7 +212,7 @@ const certifications = ref<CertificationProvider[]>([
   },
   {
     provider: 'PICSPro',
-    description: 'Active member of a professional information security and cybersecurity community, engaging in knowledge sharing, networking, and continuous professional development with industry experts.',
+    description: 'Professional community participation, membership certificate and continuing education seminars.',
     certificates: [
       {
         name: 'PICSPro Member Certificate',
@@ -247,7 +277,7 @@ const closeModal = () => {
 
 const handleCertificateClick = (certificate: Certificate) => {
   if (certificate.type === 'link') {
-    window.open(certificate.url, '_blank')
+    window.open(certificate.url, '_blank', 'noopener,noreferrer')
   } else if (certificate.type === 'pdf') {
     window.open(certificate.url, '_blank')
   } else if (certificate.type === 'image') {

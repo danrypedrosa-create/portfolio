@@ -1,5 +1,22 @@
-# Vue 3 + TypeScript + Vite
+# Danry Y. Pedrosa — Cybersecurity Portfolio
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Professional portfolio highlighting Tier 1 SOC experience, PICSPro CCSPP, Google Cybersecurity credentials, TechBiz ethical hacking training, independent security labs and academic projects.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Run locally
+
+```sh
+npm ci
+npm run dev
+npm run build
+```
+
+Built with Vue 3, TypeScript, Vite and Tailwind CSS. The existing Vercel configuration supports client-side routing.
+
+## Content and privacy
+
+- Home: professional profile and technical capabilities.
+- Experience: professional responsibilities, authorized training, personal lab and ongoing study, clearly distinguished.
+- Certifications: featured credentials and existing certificate gallery.
+- Contact: opens an email draft in the visitor's mail client; no server-side form submission.
+
+Only publish approved, redacted evidence. Do not commit client records, internal identifiers, credentials or proprietary screenshots. Featured credential images can be added when public-safe copies are available.

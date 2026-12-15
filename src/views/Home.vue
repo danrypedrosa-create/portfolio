@@ -14,7 +14,7 @@
       <aside class="terminal" aria-label="Interactive portfolio terminal">
         <div class="terminal-top"><span class="window-dots"><i></i><i></i><i></i></span><span>danry@sec-lab: ~</span><span>bash</span></div>
         <div class="terminal-body">
-          <div class="terminal-profile"><img src="/graduate.jpg" alt="Danry Y. Pedrosa"/><div><span class="accent">danry@sec-lab</span><p>────────────────</p><p>OS: Garuda Linux</p><p>Focus: Blue Team / SOC</p><p>Lab: Wazuh · pfSense</p><p>Stack: SIEM · XDR · EDR</p></div></div>
+          <div class="terminal-profile"><img src="/portfolio-headshot.webp" alt="Danry Y. Pedrosa"/><div><span class="accent">danry@sec-lab</span><p>────────────────</p><p>OS: Garuda Linux</p><p>Focus: Blue Team / SOC</p><p>Lab: Wazuh · pfSense</p><p>Stack: SIEM · XDR · EDR</p></div></div>
           <p class="terminal-prompt"><span class="accent">danry@sec-lab</span>:~$ whoami</p>
           <p>Cybersecurity professional.<br/>Defend. Investigate. Document.</p>
           <div class="terminal-output" aria-live="polite">{{ output }}</div>

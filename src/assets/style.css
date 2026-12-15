@@ -148,3 +148,7 @@ body{color:var(--mokka-text)}
 .terminal-output{color:#a6e3a1}
 .hero-console,.terminal{box-shadow:0 14px 45px #0005,0 0 24px #cba6f70d}
 .tags span{color:#b4befe;border-color:#45475a}
+
+/* Professional portrait: maintain original proportions and crop only the outer corners. */
+.terminal-profile img{width:104px;height:104px;aspect-ratio:1;flex-shrink:0;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #cba6f7;filter:none;box-shadow:0 0 0 4px #cba6f71a,0 0 18px #cba6f725}
+@media(max-width:670px){.terminal-profile img{width:76px;height:76px}}

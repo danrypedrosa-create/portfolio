@@ -20,3 +20,7 @@ Built with Vue 3, TypeScript, Vite and Tailwind CSS. The existing Vercel configu
 - Contact: opens an email draft in the visitor's mail client; no server-side form submission.
 
 Only publish approved, redacted evidence. Do not commit client records, internal identifiers, credentials or proprietary screenshots. Featured credential images can be added when public-safe copies are available.
+
+## Workstation redesign
+
+Linux-inspired console with a simulated portfolio-only terminal, documented achievements, searchable credential archive and responsive navigation. New certificate image filenames are optional; the archive displays an issuer card when an image is unavailable.

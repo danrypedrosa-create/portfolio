@@ -1,62 +1,58 @@
 <template>
-  <div class="section">
-    <section class="relative overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-950 px-6 py-12 sm:px-12 lg:py-20">
-      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
-      <div class="relative grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
-        <div class="space-y-6">
-          <p class="flex items-center gap-2 text-sm font-medium tracking-wide text-emerald-300"><span class="h-2 w-2 rounded-full bg-emerald-400"></span> Open to remote cybersecurity opportunities</p>
-          <p class="label">Danry Y. Pedrosa · BS Information Technology</p>
-          <h1 class="text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">L1 SOC Analyst<span class="block text-emerald-300">Cybersecurity Professional</span></h1>
-          <p class="max-w-2xl text-lg leading-relaxed text-slate-300">I bring hands-on Tier 1 security operations experience in SIEM and XDR alert triage, endpoint security, threat intelligence, web application firewall monitoring and incident documentation. My focus is practical, evidence-driven cyber defense.</p>
-          <div class="flex flex-wrap gap-3">
-            <RouterLink to="/experience" class="btn-primary">Explore my experience</RouterLink>
-            <RouterLink to="/certifications" class="btn-secondary">View credentials</RouterLink>
-            <RouterLink to="/contact" class="btn-secondary">Contact me</RouterLink>
-          </div>
-          <p class="text-sm text-slate-400">Philippines · Open to remote SOC, junior security and technical support roles</p>
+<div class="section dashboard-home">
+  <section class="hero-console">
+    <div class="console-top"><span><i class="status-dot"></i> WORKSTATION / PORTFOLIO</span><span>PHILIPPINES · UTC+08</span></div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="mono eyebrow"><span class="status-dot"></span> AVAILABLE FOR REMOTE OPPORTUNITIES</div>
+        <p class="hero-kicker mono">~/profile/danry-pedrosa</p>
+        <h1>Danry Y.<br/>Pedrosa<span class="accent">_</span></h1>
+        <h2>L1 SOC Analyst <span class="accent">/</span> Cybersecurity Professional</h2>
+        <p class="hero-description">BS Information Technology graduate with hands-on Tier 1 SOC experience in security monitoring, SIEM/XDR triage, endpoint security, threat intelligence, WAF monitoring and incident documentation.</p>
+        <div class="hero-actions"><RouterLink to="/experience" class="btn-primary">Explore experience <span>↗</span></RouterLink><RouterLink to="/certifications" class="btn-secondary">Credential archive</RouterLink></div>
+      </div>
+      <aside class="terminal" aria-label="Interactive portfolio terminal">
+        <div class="terminal-top"><span class="window-dots"><i></i><i></i><i></i></span><span>danry@sec-lab: ~</span><span>bash</span></div>
+        <div class="terminal-body">
+          <div class="terminal-profile"><img src="/graduate.jpg" alt="Danry Y. Pedrosa"/><div><span class="accent">danry@sec-lab</span><p>────────────────</p><p>OS: Garuda Linux</p><p>Focus: Blue Team / SOC</p><p>Lab: Wazuh · pfSense</p><p>Stack: SIEM · XDR · EDR</p></div></div>
+          <p class="terminal-prompt"><span class="accent">danry@sec-lab</span>:~$ whoami</p>
+          <p>Cybersecurity professional.<br/>Defend. Investigate. Document.</p>
+          <div class="terminal-output" aria-live="polite">{{ output }}</div>
+          <form class="terminal-form" @submit.prevent="run"><label for="terminal-input" class="accent">$</label><input id="terminal-input" v-model="command" autocomplete="off" spellcheck="false" placeholder="Type help" aria-label="Portfolio terminal command"/><button type="submit">RUN ↵</button></form>
+          <div class="terminal-shortcuts"><button v-for="cmd in ['help','skills','certs','projects']" :key="cmd" type="button" @click="command=cmd; run()">{{cmd}}</button></div>
+          <p class="terminal-note">Interactive portfolio demo · no system commands executed</p>
         </div>
-        <aside class="space-y-5 rounded-3xl border border-slate-700/70 bg-slate-900/80 p-6 sm:p-8" aria-label="Professional highlights">
-          <div class="flex items-center gap-4">
-            <img src="/graduate.jpg" alt="Danry Y. Pedrosa" class="h-20 w-20 rounded-2xl object-cover ring-1 ring-slate-600" />
-            <div><p class="font-semibold text-white">Danry Y. Pedrosa</p><p class="text-sm text-slate-400">Security Operations · Tier 1</p></div>
-          </div>
-          <div class="border-t border-slate-700 pt-5">
-            <p class="text-xs font-medium uppercase tracking-widest text-emerald-300">Featured credential</p>
-            <h2 class="mt-2 text-xl font-semibold text-white">PICSPro Certified Cyber Security Professional</h2>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">CCSPP · Batch 5 · November 2026</p>
-          </div>
-          <div class="border-t border-slate-700 pt-5 text-sm leading-relaxed text-slate-300">
-            Google Cybersecurity credential · TechBiz ethical hacking training · BS Information Technology
-          </div>
-        </aside>
-      </div>
-    </section>
-    <section class="space-y-6" aria-labelledby="skills-heading">
-      <div><p class="label">Technical capabilities</p><h2 id="skills-heading" class="heading-2 mt-2">Core security competencies</h2><p class="mt-3 text-slate-400">Tools and workflows from professional practice and controlled training environments.</p></div>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <article v-for="skill in skills" :key="skill.title" class="card-glass space-y-3">
-          <p class="text-xs font-mono tracking-widest text-emerald-300">{{ skill.code }}</p>
-          <h3 class="text-xl font-semibold text-white">{{ skill.title }}</h3>
-          <p class="leading-relaxed text-slate-300">{{ skill.description }}</p>
-          <div class="flex flex-wrap gap-2"><span v-for="tool in skill.tools" :key="tool" class="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300">{{ tool }}</span></div>
-        </article>
-      </div>
-    </section>
-    <section class="grid gap-5 lg:grid-cols-2" aria-label="Professional and technical evidence">
-      <article class="card-glass space-y-4"><p class="label">01 / Professional practice</p><h2 class="heading-3">Security operations</h2><p class="body-text">Alert investigation, endpoint and vulnerability review, threat research and clear documentation in a Tier 1 SOC setting.</p><RouterLink to="/experience" class="inline-block font-semibold text-emerald-300 hover:underline">Review SOC responsibilities →</RouterLink></article>
-      <article class="card-glass space-y-4"><p class="label">02 / Hands-on development</p><h2 class="heading-3">Security lab and ethical hacking</h2><p class="body-text">An isolated virtual SOC lab and authorized web application testing exercises complement my defensive security experience.</p><RouterLink to="/experience#projects" class="inline-block font-semibold text-emerald-300 hover:underline">Explore lab and projects →</RouterLink></article>
-    </section>
-  </div>
+      </aside>
+    </div>
+    <div class="console-bottom mono"><span>PROFILE / DYP</span><span>BLUE TEAM · DEFENSIVE SECURITY</span><span>2026</span></div>
+  </section>
+  <section class="metrics-strip" aria-label="Documented achievements">
+    <RouterLink to="/certifications" class="metric"><span class="mono">01 / PARRY SECURITY</span><strong>100<span>%</span></strong><small>Final SOC operations exam</small></RouterLink>
+    <RouterLink to="/certifications" class="metric"><span class="mono">02 / PARRY SECURITY</span><strong>8<span>/8</span></strong><small>Lab flags captured</small></RouterLink>
+    <RouterLink to="/certifications" class="metric"><span class="mono">03 / TECHBIZ</span><strong>02</strong><small>Internships with distinction</small></RouterLink>
+    <RouterLink to="/experience" class="metric"><span class="mono">04 / LMI CORPORATION</span><strong>500<span>h</span></strong><small>Completed training hours</small></RouterLink>
+  </section>
+  <section class="space-y-6"><div class="section-title"><div><p class="mono eyebrow">01 / CAPABILITIES</p><h2 class="heading-2">Security stack<span class="accent">.</span></h2></div><p>Professional exposure &amp; controlled labs</p></div>
+    <div class="skill-grid"><article v-for="skill in skills" :key="skill.title" class="tech-card"><div class="card-code mono">{{skill.code}} <span>+</span></div><h3>{{skill.title}}</h3><p>{{skill.description}}</p><div class="tags"><span v-for="tool in skill.tools" :key="tool">{{tool}}</span></div></article></div>
+  </section>
+  <section class="feature-grid">
+    <article class="tech-card"><p class="mono eyebrow">02 / PROFESSIONAL EXPERIENCE</p><h2 class="heading-3">Security operations</h2><p>Alert triage, endpoint and vulnerability review, threat research, reporting and escalation support.</p><RouterLink to="/experience" class="text-link">View experience ↗</RouterLink></article>
+    <article class="tech-card"><p class="mono eyebrow">03 / LAB ENVIRONMENT</p><h2 class="heading-3">Virtual SOC architecture</h2><div class="network-mini" aria-label="Lab components"><span>pfSense</span><b>─</b><span>Wazuh</span><b>─</b><span>Endpoints</span></div><p>Isolated VirtualBox environment for Linux, Windows and defensive security practice.</p><RouterLink to="/experience#projects" class="text-link">View labs ↗</RouterLink></article>
+  </section>
+  <section class="feature-banner"><div><p class="mono eyebrow">04 / CREDENTIAL ARCHIVE</p><h2 class="heading-3">Training backed by evidence.</h2><p>PICSPro CCSPP · Google Cybersecurity · TechBiz · Cisco · SkillFront · Parry Security</p></div><RouterLink to="/certifications" class="btn-primary">Browse credentials ↗</RouterLink></section>
+</div>
 </template>
-
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
-const skills = [
-  { code: 'SOC / 01', title: 'Security monitoring & triage', description: 'Review security alerts, correlate relevant events, document findings and support escalation decisions.', tools: ['SIEM', 'XDR', 'Kibana', 'Wazuh (lab)'] },
-  { code: 'ENDPOINT / 02', title: 'Endpoint security', description: 'Review endpoint detections and vulnerability findings; support investigation and reporting.', tools: ['ESET', 'WithSecure', 'EDR'] },
-  { code: 'THREAT / 03', title: 'Threat intelligence', description: 'Research indicators, assess suspicious activity and build context to support alert analysis.', tools: ['IOC analysis', 'OSINT', 'Threat hunting'] },
-  { code: 'APPSEC / 04', title: 'Web & application security', description: 'WAF monitoring exposure and authorized practice identifying common web application weaknesses.', tools: ['WAF', 'OWASP Top 10', 'DVWA', 'TryHackMe'] },
-  { code: 'NETWORK / 05', title: 'Networking & systems', description: 'Network design, traffic analysis and isolated virtual environments for security practice.', tools: ['Linux', 'Windows', 'pfSense', 'Nmap', 'Wireshark'] },
-  { code: 'IR / 06', title: 'Incident documentation', description: 'Produce structured security findings, vulnerability summaries and handoff notes while respecting confidentiality.', tools: ['Alert reporting', 'Evidence review', 'Escalation'] },
-]
+import {ref} from 'vue'
+import {RouterLink} from 'vue-router'
+const command=ref(''),output=ref('Type help to explore this portfolio.')
+const commands:Record<string,string>={help:'Commands: whoami, skills, certs, projects, contact, clear',whoami:'Danry Y. Pedrosa | L1 SOC Analyst | BS Information Technology',skills:'SIEM/XDR · Kibana · ESET · WithSecure · WAF · threat intelligence · Linux',certs:'PICSPro CCSPP · Google Cybersecurity · TechBiz SOC + Ethical Hacking · Cisco · SkillFront · Parry Security',projects:'Virtual SOC Lab: Wazuh, pfSense, Windows 11, Kali Linux · authorized OWASP/DVWA exercises',contact:'Email: danrypedrosa@gmail.com | See Contact for professional links.',clear:''}
+function run(){const key=command.value.trim().toLowerCase();output.value=Object.hasOwn(commands,key)?commands[key]??'':'Unknown command. Type help.';command.value=''}
+const skills=[
+{code:'01 / SOC',title:'Monitoring & triage',description:'Review alerts, correlate events and document findings for escalation.',tools:['SIEM','XDR','Kibana','Wazuh (lab)']},
+{code:'02 / ENDPOINT',title:'Endpoint security',description:'Review detections and vulnerability findings; support investigation and reporting.',tools:['ESET','WithSecure','EDR']},
+{code:'03 / INTEL',title:'Threat intelligence',description:'Research indicators and contextualize suspicious activity.',tools:['IOC analysis','OSINT','Threat hunting']},
+{code:'04 / APPSEC',title:'Application security',description:'WAF monitoring exposure and authorized web application testing practice.',tools:['WAF','OWASP Top 10','DVWA']},
+{code:'05 / NETWORK',title:'Networking & systems',description:'Network simulation, traffic analysis and isolated virtual environments.',tools:['Linux','pfSense','Nmap','Wireshark']},
+{code:'06 / RESPONSE',title:'Incident documentation',description:'Structured security findings, vulnerability summaries and handoff notes.',tools:['Evidence review','Reporting','Escalation']}]
 </script>

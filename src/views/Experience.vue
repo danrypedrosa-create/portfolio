@@ -1,8 +1,8 @@
 <template>
   <div class="section">
-    <section class="max-w-3xl space-y-4">
-      <p class="label">Career & technical practice</p>
-      <h1 class="heading-2">Experience</h1>
+    <section class="page-intro">
+      <p class="mono eyebrow">/home/danry/experience</p>
+      <h1 class="heading-2">Experience<span class="accent">.</span></h1>
       <p class="body-text">Hands-on security operations, structured cybersecurity training and independent lab work. Professional responsibilities are separated from academic projects and ongoing learning.</p>
     </section>
     <section class="space-y-6" aria-labelledby="professional-heading">
@@ -55,7 +55,7 @@ const roles = [
     tags: ['SIEM', 'XDR', 'Kibana', 'ESET', 'WithSecure', 'WAF', 'Threat intelligence', 'Reporting']
   },
   {
-    title: 'Ethical Hacking Intern', organization: 'TechBiz', context: 'Authorized offensive security training', period: '2026',
+    title: 'Ethical Hacking Intern', organization: 'TechBiz', context: 'Authorized offensive security training · completed with distinction', period: 'Nov 2026',
     summary: 'Completed hands-on security training focused on common web application weaknesses, reconnaissance and security testing fundamentals.',
     responsibilities: [
       'Practiced OWASP Top 10 concepts in controlled, intentionally vulnerable environments such as DVWA.',
@@ -63,7 +63,10 @@ const roles = [
       'Developed familiarity with vulnerability identification, responsible testing and technical findings documentation.'
     ],
     tags: ['OWASP Top 10', 'DVWA', 'TryHackMe', 'Nmap', 'OSINT', 'Shodan']
-  }
+  },
+  { title: 'SOC Analyst Intern', organization: 'TechBiz Security Academy', context: 'Blue Team training · completed with distinction', period: 'Nov 2026', summary: 'Completed the Security Operations Center internship requirements, including practical laboratories, assessments and projects.', responsibilities: ['Completed the SOC Analyst internship with distinction.'], tags: ['SOC', 'Blue Team', 'Practical labs'] },
+  { title: 'SOC Analyst Operations', organization: 'Parry Security', context: 'One-week cybersecurity internship program', period: '2026', summary: 'Completed all eight quizzes with full marks, captured every lab flag and achieved 100% on the final examination.', responsibilities: ['Covered SOC roles, alert triage, detection sources, log analysis, investigation, incident response, escalation, documentation, metrics, playbooks, SOAR and threat hunting.'], tags: ['100% final exam', '8/8 lab flags', 'SOC operations'] },
+  { title: 'On-the-Job Training', organization: 'LMI Corporation', context: '500-hour training completion', period: 'Jan – Apr 2026', summary: 'Completed 500 hours of training from January 28 to April 10, 2026.', responsibilities: [], tags: ['500 hours', 'Training completion'] }
 ]
 const projects = [
   { category: 'Independent lab', title: 'Virtual SOC environment', description: 'Built an isolated VirtualBox environment for defensive security practice using Wazuh, Windows 11, Kali Linux and pfSense. The environment supports experimentation with telemetry, alert review and network segmentation.', tags: ['VirtualBox', 'Wazuh SIEM', 'pfSense', 'Windows 11', 'Kali Linux'] },

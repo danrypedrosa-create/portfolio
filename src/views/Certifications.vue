@@ -67,9 +67,14 @@
           <!-- Modal Content -->
           <div v-if="selectedProvider" class="space-y-6">
             <!-- Image Preview -->
-            <div v-if="selectedImage" class="flex justify-center">
-              <button type="button" class="absolute left-4 top-4 text-slate-300" @click="selectedImage = null">← Back</button>
-              <img :src="selectedImage" alt="Certificate" class="max-w-full max-h-[60vh] rounded-lg shadow-lg" />
+            <div v-if="selectedImage" class="flex flex-col items-center gap-4 pt-6">
+              <button type="button" class="absolute left-4 top-4 text-slate-300" @click="backToCertificates">← Back</button>
+              <h3 class="text-center text-xl font-semibold text-white">{{ selectedCertificate?.name }}</h3>
+              <p v-if="selectedCertificate?.date" class="text-sm text-slate-400">{{ selectedCertificate.date }}</p>
+              <img v-if="!imageError" :key="selectedImage" :src="selectedImage" :alt="selectedCertificate?.name ?? 'Certificate'" class="w-full max-h-[65vh] object-contain rounded-lg" @error="imageError = true" />
+              <p v-else class="text-center text-slate-400 py-8">Certificate image is currently unavailable.</p>
+              <a v-if="!imageError" :href="selectedImage" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Open full-size certificate</a>
+              <a v-if="selectedCertificate?.verifyUrl" :href="selectedCertificate.verifyUrl" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Verify credential with issuer</a>
             </div>
             <div v-else>
               <div class="text-center space-y-4">
@@ -86,10 +91,12 @@
                   @click="handleCertificateClick(certificate)"
                 >
                   <div class="space-y-4">
-                    <div class="flex items-center justify-between">
+                    <img v-if="certificate.type === 'image'" :src="certificate.url" :alt="certificate.name" loading="lazy" class="w-full h-36 object-contain rounded-lg bg-slate-950/40" @error="($event.target as HTMLImageElement).style.display = 'none'" />
+                    <div class="flex items-center justify-between gap-2">
                       <h3 class="text-lg font-semibold text-white">{{ certificate.name }}</h3>
                       <span class="text-xs uppercase tracking-[0.25em] text-cyan-400">{{ certificate.type }}</span>
                     </div>
+                    <p v-if="certificate.date" class="text-xs text-slate-400">{{ certificate.date }}</p>
                     <div class="flex flex-wrap gap-2">
                       <span
                         v-for="tag in certificate.tags"
@@ -118,6 +125,8 @@ interface Certificate {
   type: 'pdf' | 'image' | 'link'
   url: string
   tags: string[]
+  date?: string
+  verifyUrl?: string
 }
 
 interface CertificationProvider {
@@ -131,6 +140,17 @@ const certifications = ref<CertificationProvider[]>([
     provider: 'Cisco Networking Academy',
     description: 'Completed comprehensive training in networking fundamentals, cybersecurity principles, and ethical hacking methodologies through Cisco\'s renowned certification program.',
     certificates: [
+      {
+        "name": "Ethical Hacker",
+        "type": "image",
+        "url": "/certificates/cisco-ethical-hacker.webp",
+        "tags": [
+          "Ethical Hacking",
+          "Cisco",
+          "Security"
+        ],
+        "date": "September 27, 2026"
+      },
       {
         name: 'CCNA: Switching, Routing, and Wireless Essentials',
         type: 'image',
@@ -186,6 +206,16 @@ const certifications = ref<CertificationProvider[]>([
     description: 'Active member of a professional information security and cybersecurity community, engaging in knowledge sharing, networking, and continuous professional development with industry experts.',
     certificates: [
       {
+        "name": "Certified Cyber Security Professional Program (CCSPP) – Batch 5",
+        "type": "image",
+        "url": "/certificates/picspro-ccspp.webp",
+        "tags": [
+          "Cybersecurity",
+          "Professional Training"
+        ],
+        "date": "November 23, 2026"
+      },
+      {
         name: 'PICSPro Member Certificate',
         type: 'image',
         url: '/certificates/PICSPro-Member-Certificate.jpeg',
@@ -212,6 +242,88 @@ const certifications = ref<CertificationProvider[]>([
     ]
   },
   {
+    provider: "Google / Coursera",
+    description: "Google Cybersecurity Professional Certificate covering security operations, Linux, SQL, Python, SIEM and incident response.",
+    certificates: [
+      {
+        "name": "Google Cybersecurity Professional Certificate",
+        "type": "image",
+        "url": "/certificates/google-cybersecurity.webp",
+        "tags": [
+          "Cybersecurity",
+          "SIEM",
+          "Linux",
+          "Python"
+        ],
+        "date": "November 2, 2026",
+        "verifyUrl": "https://coursera.org/verify/professional-cert/Q8W7VIEUQR2X"
+      }
+    ]
+  },
+  {
+    provider: "TechBiz Security Academy",
+    description: "Hands-on internship training in blue-team security operations and penetration testing.",
+    certificates: [
+      {
+        "name": "SOC Analyst Internship",
+        "type": "image",
+        "url": "/certificates/techbiz-soc-analyst.webp",
+        "tags": [
+          "SOC",
+          "Blue Team",
+          "Security Operations"
+        ],
+        "date": "November 26, 2026",
+        "verifyUrl": "https://academy.techbiz-sec.com/verify/CERT-2026-00527"
+      },
+      {
+        "name": "Certified Ethical Hacking – Penetration Testing Internship",
+        "type": "image",
+        "url": "/certificates/techbiz-ethical-hacking.webp",
+        "tags": [
+          "Ethical Hacking",
+          "Penetration Testing",
+          "Internship"
+        ],
+        "date": "November 26, 2026",
+        "verifyUrl": "https://academy.techbiz-sec.com/verify/CERT-2026-00623"
+      }
+    ]
+  },
+  {
+    provider: "Parry Security",
+    description: "Completed the SOC Analyst Operations one-week program with full marks on all eight quizzes, all eight lab flags, and the final exam.",
+    certificates: [
+      {
+        "name": "SOC Analyst Operations",
+        "type": "image",
+        "url": "/certificates/parry-soc-operations.webp",
+        "tags": [
+          "SOC",
+          "Alert Triage",
+          "Threat Hunting"
+        ],
+        "date": "2026"
+      }
+    ]
+  },
+  {
+    provider: "LMI Corporation",
+    description: "Completed 500 hours of on-the-job training from January 28 to April 10, 2026.",
+    certificates: [
+      {
+        "name": "500-Hour On-the-Job Training Certificate",
+        "type": "image",
+        "url": "/certificates/lmi-ojt.webp",
+        "tags": [
+          "Internship",
+          "500 Hours"
+        ],
+        "date": "April 10, 2026"
+      }
+    ]
+  },
+  {
     provider: 'Others',
     description: 'Additional professional certifications and training from various institutions and organizations.',
     certificates: [
@@ -234,6 +346,13 @@ const certifications = ref<CertificationProvider[]>([
 const isModalOpen = ref(false)
 const selectedProvider = ref<CertificationProvider | null>(null)
 const selectedImage = ref<string | null>(null)
+const selectedCertificate = ref<Certificate | null>(null)
+const imageError = ref(false)
+const backToCertificates = () => {
+  selectedImage.value = null
+  selectedCertificate.value = null
+  imageError.value = false
+}
 
 const openModal = (provider: CertificationProvider) => {
   selectedProvider.value = provider
@@ -243,7 +362,7 @@ const openModal = (provider: CertificationProvider) => {
 const closeModal = () => {
   isModalOpen.value = false
   selectedProvider.value = null
-  selectedImage.value = null
+  backToCertificates()
 }
 
 const handleCertificateClick = (certificate: Certificate) => {
@@ -252,6 +371,8 @@ const handleCertificateClick = (certificate: Certificate) => {
   } else if (certificate.type === 'pdf') {
     window.open(certificate.url, '_blank', 'noopener,noreferrer')
   } else if (certificate.type === 'image') {
+    selectedCertificate.value = certificate
+    imageError.value = false
     selectedImage.value = certificate.url
   }
 }

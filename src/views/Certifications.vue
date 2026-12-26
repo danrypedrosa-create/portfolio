@@ -203,7 +203,7 @@ const certifications = ref<CertificationProvider[]>([
   },
   {
     provider: 'PICSPro',
-    description: 'Active member of a professional information security and cybersecurity community, engaging in knowledge sharing, networking, and continuous professional development with industry experts.',
+    description: 'PICSPro Certified Cyber Security Professional Program (CCSPP) and five Essentials Training certificates completed in partnership with Angel T. Redoble and Associates CISO as a Service, alongside membership and continuing professional development.',
     certificates: [
       {
         "name": "Certified Cyber Security Professional Program (CCSPP) – Batch 5",
@@ -214,6 +214,61 @@ const certifications = ref<CertificationProvider[]>([
           "Professional Training"
         ],
         "date": "November 23, 2026"
+      },
+      {
+        "name": "Cybersecurity Operations Center Essentials Training",
+        "type": "image",
+        "url": "/certificates/picspro-cybersecurity-operations-center-essentials.webp",
+        "tags": [
+          "SOC",
+          "Security Operations",
+          "Professional Training"
+        ],
+        "date": "November 13, 2026"
+      },
+      {
+        "name": "Threat Intelligence Essentials Training",
+        "type": "image",
+        "url": "/certificates/picspro-threat-intelligence-essentials.webp",
+        "tags": [
+          "Threat Intelligence",
+          "Cybersecurity",
+          "Professional Training"
+        ],
+        "date": "November 13, 2026"
+      },
+      {
+        "name": "Governance, Risk Management, and Compliance Essentials Training",
+        "type": "image",
+        "url": "/certificates/picspro-grc-essentials.webp",
+        "tags": [
+          "GRC",
+          "Risk Management",
+          "Compliance"
+        ],
+        "date": "November 13, 2026"
+      },
+      {
+        "name": "Cybersecurity Fundamentals Essentials Training",
+        "type": "image",
+        "url": "/certificates/picspro-cybersecurity-fundamentals-essentials.webp",
+        "tags": [
+          "Cybersecurity",
+          "Fundamentals",
+          "Professional Training"
+        ],
+        "date": "November 13, 2026"
+      },
+      {
+        "name": "Cybersecurity Solutions Fundamentals Essentials Training",
+        "type": "image",
+        "url": "/certificates/picspro-cybersecurity-solutions-fundamentals-essentials.webp",
+        "tags": [
+          "Security Solutions",
+          "Cybersecurity",
+          "Professional Training"
+        ],
+        "date": "November 13, 2026"
       },
       {
         name: 'PICSPro Member Certificate',
